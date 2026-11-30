@@ -25,9 +25,9 @@ O compromisso do projeto aparece no fluxo: publicação com moderação humana, 
 <table>
   <tr><th>Ocorrências e andamento</th><th>Consulta de status</th><th>Ajuda por conversa</th></tr>
   <tr>
-    <td width="33%"><img src="docs/assets/ocorrencia.png" alt="Ocorrência fictícia com foto, classificação e histórico" width="100%"></td>
-    <td width="33%"><img src="docs/assets/painel-status.png" alt="Painel com filtros, etapas e prazo de resposta em um teste isolado" width="100%"></td>
-    <td width="33%"><img src="docs/assets/conversas.png" alt="Conversa de teste entre pessoas que combinam uma oferta de ajuda" width="100%"></td>
+    <td width="33%" valign="top"><img src="docs/assets/ocorrencia.png" alt="Ocorrência fictícia com foto, classificação e histórico" width="100%"></td>
+    <td width="33%" valign="top"><img src="docs/assets/painel-status.png" alt="Painel com filtros, etapas e prazo de resposta em um teste isolado" width="100%"></td>
+    <td width="33%" valign="top"><img src="docs/assets/conversas.png" alt="Conversa de teste entre pessoas que combinam uma oferta de ajuda" width="100%"></td>
   </tr>
 </table>
 
