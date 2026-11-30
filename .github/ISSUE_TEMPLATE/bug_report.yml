@@ -1,0 +1,22 @@
+name: Relatar um problema
+description: Ajude a equipe a reproduzir e corrigir um comportamento.
+title: "[Problema] "
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: O que aconteceu e o que era esperado?
+      description: Não inclua senhas, documentos ou informações pessoais.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: "1. Abrir…\n2. Tocar em…\n3. Observar…"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Aparelho, navegador e versão do app

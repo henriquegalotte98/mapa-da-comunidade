@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {randomUUID,scryptSync} from 'node:crypto';
+import {newDb,DataType} from 'pg-mem';
+import supertest from 'supertest';
+import {v2 as cloudinary} from 'cloudinary';
+import {createApp} from '../server/app.js';
+import {transaction} from '../server/db.js';
+import pg from 'pg';
+
+test('API: perfis distintos, credenciais, upload assinado, permissões, histórico e reenvio idempotente',async()=>{
+ const dir=new URL('../migrations/',import.meta.url);const schema=(await Promise.all((await readdir(dir)).filter(f=>f.endsWith('.sql')).sort().map(f=>readFile(new URL(f,dir),'utf8')))).join('\n');let pool;
+ if(process.env.TEST_DATABASE_URL){pool=new pg.Pool({connectionString:process.env.TEST_DATABASE_URL});await pool.query(schema);}else{const memory=newDb();memory.public.registerFunction({name:'trim',args:[DataType.text],returns:DataType.text,implementation:x=>x.trim()});memory.public.registerFunction({name:'length',args:[DataType.text],returns:DataType.integer,implementation:x=>x.length});memory.public.none(schema);const {Pool}=memory.adapters.createPg();pool=new Pool();}
+ const salt='test-salt';Object.assign(process.env,{INSTITUTION_ENABLED:'true',INSTITUTION_LOGIN:'banca',INSTITUTION_PASSWORD_HASH:salt+':'+scryptSync('test-password-123',salt,64).toString('hex'),CLOUDINARY_CLOUD_NAME:'local-test',CLOUDINARY_API_KEY:'test',CLOUDINARY_API_SECRET:'test-secret',CLOUDINARY_UPLOAD_PRESET:'signed-test'});
+ const assets=new Map(),fakeCloud={utils:cloudinary.utils,api:{resource:async id=>{if(!assets.has(id))throw {http_code:404};return assets.get(id);}}};
+ const api=supertest(createApp({pool,cloud:fakeCloud}));
+ const alice=(await api.post('/api/profiles').send({name:'Ana',role:'representative'}).expect(201)).body;
+ const other=(await api.post('/api/profiles').send({name:'Ana'}).expect(201)).body;
+ assert.notEqual(alice.id,other.id);assert.equal(alice.role,'citizen');assert.ok(alice.token);
+ const auth={Authorization:'Bearer '+alice.token};
+ await api.get('/api/reports').expect(401);
+ await api.get('/api/reports').set('Origin','https://evil.invalid').set(auth).expect(403);
+ await api.options('/api/reports').set('Origin','https://localhost').expect(204);
+ await api.post('/api/institution/session').send({login:'banca',password:'wrong'}).expect(401);
+ const rep=(await api.post('/api/institution/session').send({login:'banca',password:'test-password-123'}).expect(200)).body;
+ const repAuth={Authorization:'Bearer '+rep.token};
+ const id=randomUUID();
+ await api.patch(`/api/reports/${id}/status`).set(auth).send({id:randomUUID(),status:'Resolvido'}).expect(403);
+ await api.post('/api/uploads/sign').set(auth).send({id,type:'image/svg+xml',size:10}).expect(400);
+ await api.post('/api/uploads/sign').set(auth).send({id,type:'image/jpeg',size:5242881}).expect(400);
+ const signed=(await api.post('/api/uploads/sign').set(auth).send({id,type:'image/jpeg',size:1000}).expect(200)).body;
+ assert.equal(signed.params.overwrite,false);assert.ok(signed.signature);assert.equal(signed.api_secret,undefined);
+ await api.post('/api/uploads/sign').set({Authorization:'Bearer '+other.token}).send({id,type:'image/jpeg',size:1000}).expect(403);
+ const public_id=signed.params.public_id,version=123456;
+ const image={public_id,version,signature:cloudinary.utils.api_sign_request({public_id,version},'test-secret')};
+ const record={id,category:'Descarte irregular',description:'Teste de uma ocorrência',lat:-23.55,lng:-46.63,image};
+ await api.post('/api/reports').set(auth).send({...record,image:{...image,signature:'forged'}}).expect(400);
+ assets.set(public_id,{resource_type:'image',format:'jpg',bytes:1000,version,secure_url:`https://res.cloudinary.com/local-test/image/upload/v${version}/${public_id}.jpg`});
+ const recovery=(await api.post('/api/uploads/sign').set(auth).send({id,type:'image/jpeg',size:1000}).expect(200)).body;assert.equal(recovery.existing.public_id,public_id);
+ const created=(await api.post('/api/reports').set(auth).send(record).expect(201)).body;assert.equal(created.status,'Registrado');assert.equal(created.history.length,1);
+ await api.post('/api/reports').set(auth).send(record).expect(200);
+ assert.equal((await api.get('/api/reports').set(auth)).body.length,1);
+ await pool.query("UPDATE reports SET moderation='Aprovado' WHERE id=$1",[id]);
+ const repId=randomUUID();const repUpload=(await api.post('/api/uploads/sign').set(repAuth).send({id:repId,type:'image/jpeg',size:1000}).expect(200)).body;
+ const repPublic=repUpload.params.public_id;assets.set(repPublic,{resource_type:'image',format:'jpg',bytes:1000,version,secure_url:`https://res.cloudinary.com/local-test/image/upload/v${version}/${repPublic}.jpg`});
+ const repRecord={...record,id:repId,image:{public_id:repPublic,version,signature:cloudinary.utils.api_sign_request({public_id:repPublic,version},'test-secret')}};
+ assert.equal((await api.post('/api/reports').set(repAuth).send(repRecord).expect(201)).body.authorId,rep.id);
+ await api.patch(`/api/reports/${id}/status`).set(repAuth).send({id:randomUUID(),status:'Encaminhado'}).expect(400);
+ await api.patch(`/api/reports/${id}/status`).set(repAuth).send({id:randomUUID(),status:'Encerrado sem solução'}).expect(400);
+ const update={id:randomUUID(),status:'Encaminhado',destination:'Secretaria de obras',note:'Equipe a caminho'};
+ const updated=(await api.patch(`/api/reports/${id}/status`).set(repAuth).send(update).expect(200)).body;
+ assert.equal(updated.status,'Encaminhado');assert.equal(updated.history.length,2);assert.equal(updated.history[1].from,'Registrado');assert.equal(updated.history[1].actor,rep.name);assert.equal(updated.history[1].destination,'Secretaria de obras');assert.ok(updated.history[1].at);assert.equal(updated.description,created.description);assert.equal(updated.image,created.image);
+ const retry=(await api.patch(`/api/reports/${id}/status`).set(repAuth).send(update).expect(200)).body;assert.equal(retry.history.length,2);
+ const citizenView=(await api.get('/api/reports/'+id).set(auth).expect(200)).body;assert.equal(citizenView.status,'Encaminhado');
+ await api.delete('/api/session').set(repAuth).expect(200);await api.patch(`/api/reports/${id}/status`).set(repAuth).send(update).expect(401);
+ await pool.end();
+});
+
+test('transação: falha no histórico provoca ROLLBACK e libera a conexão',async()=>{
+ const calls=[],client={query:async sql=>{calls.push(sql);if(sql==='INSERT history')throw new Error('history failed');},release:()=>calls.push('release')};
+ await assert.rejects(transaction({connect:async()=>client},async c=>{await c.query('UPDATE reports');await c.query('INSERT history');}),/history failed/);
+ assert.deepEqual(calls,['BEGIN','UPDATE reports','INSERT history','ROLLBACK','release']);
+});

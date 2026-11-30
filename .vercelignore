@@ -1,0 +1,16 @@
+node_modules
+.git
+.vercel
+.agents
+.codex
+.tools
+.env
+.env.*
+android
+artifacts
+dist
+docs
+tests
+test-results
+playwright-report
+scripts
