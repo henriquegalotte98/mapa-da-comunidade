@@ -18,12 +18,13 @@ As marcas e imagens do evento pertencem aos seus respectivos titulares. Foram ut
 
 O [perfil oficial no Instagram](https://www.instagram.com/programa_jovemprogramador/) está vinculado na página. Não foi possível consultar seu conteúdo pela ferramenta de navegação; nenhuma imagem de postagem foi inventada ou atribuída ao perfil.
 
-As capturas de interface usam dados fictícios dos testes já versionados em `docs/assets`, com legenda na própria página. A identidade gráfica `codezilla.svg` é um símbolo tipográfico em vetor criado para esta landing, sem representar uma marca oficial do programa.
+As capturas de interface usam dados fictícios dos testes já versionados em `docs/assets`, com legenda na própria página. O brasão `public/media/codezilla-brasao.jpeg` foi fornecido pelo proprietário como identidade do grupo e é utilizado sem alteração da arte no destaque principal, cabeçalho, rodapé e metadados de compartilhamento. A paleta ciano, grafite e prata acompanha o brasão. O antigo `codezilla.svg` é um símbolo tipográfico anterior, sem uso na página atual.
 
 ## Implementação e manutenção
 
 - `index.html`: conteúdo, metadados, links, créditos e acessibilidade básica.
-- `src/landing.css`: estilos isolados, responsivos e redução de movimento.
+- `src/landing.css`: estrutura responsiva e redução de movimento.
+- `src/brand.css`: identidade da Codezilla, brasão, paleta e ajustes de legibilidade.
 - `src/landing.js`: ícones vetoriais, endereço do APK e navegação móvel por teclado/toque.
 - `public/media`: materiais do evento e capturas demonstrativas.
 
