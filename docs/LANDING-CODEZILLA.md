@@ -22,6 +22,16 @@ As capturas de interface usam dados fictícios dos testes já versionados em `do
 
 ## Implementação e manutenção
 
+### Brasão transparente e movimento
+
+`public/media/codezilla-brasao-transparente.png` é a versão com alpha real, aplicada no destaque, cabeçalho, rodapé, favicon e imagem de compartilhamento. O JPEG original foi preservado. A extração foi feita com a ferramenta integrada de edição de imagens (`image_gen`, fundo transparente); a arte foi conferida visualmente e os pixels de fundo/miolo foram verificados no navegador.
+
+Prompt utilizado:
+
+> Use case: background-extraction. Edit target: supplied Codezilla shield crest. Remove ONLY the off-white background outside the external black/cyan shield silhouette, replacing it with true alpha transparency. Preserve the original full shield, dragon, all metallic white/silver internal parts, cyan colors, black internal fill, USB cord, exact lettering CODEZILLA and </> symbols, composition and proportions. Do not redraw, redesign or add anything. Keep clean sharp outer edges and the complete crest, no clipping. Return transparent PNG suitable for a dark website. No checkerboard painted into the image; actual transparent alpha.
+
+`src/crest.css` controla a respiração de 5,5 segundos e o reflexo diagonal de 7 segundos, recortado pelo alpha do próprio PNG. O reflexo não captura cliques. Com `prefers-reduced-motion: reduce`, o brasão permanece estático e o reflexo fica oculto.
+
 ### Integrantes
 
 Os cinco links de LinkedIn foram enviados pelo proprietário. Os nomes de apresentação seguem os identificadores desses links; Alexandre permanece sem sobrenome, pois ele não foi informado. Nenhuma função, formação ou biografia foi atribuída aos membros.
@@ -33,6 +43,7 @@ O cadastro fica em `src/team.js`: cada integrante possui `name`, `linkedin`, `in
 - `index.html`: conteúdo, metadados, links, créditos e acessibilidade básica.
 - `src/landing.css`: estrutura responsiva e redução de movimento.
 - `src/brand.css`: identidade da Codezilla, brasão, paleta e ajustes de legibilidade.
+- `src/crest.css`: transparência, brilho e movimento do brasão, incluindo movimento reduzido.
 - `src/landing.js`: ícones vetoriais, endereço do APK e navegação móvel por teclado/toque.
 - `src/team.js` e `src/team.css`: integrantes, links de LinkedIn e cartões responsivos.
 - `public/media`: materiais do evento e capturas demonstrativas.

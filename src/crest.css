@@ -1,0 +1,10 @@
+/* O PNG mantém transparência real. O reflexo é recortado pela própria silhueta. */
+.wordmark>img{background:transparent;padding:0;border-radius:0}
+.crest-stage{background:radial-gradient(ellipse at 50% 40%,#0a313c80,transparent 70%),linear-gradient(145deg,#11222e,#080f17)}
+.crest-frame{position:relative;isolation:isolate;background:transparent;border:0;border-radius:0;overflow:visible;transform-origin:center;animation:crest-breathe 5.5s ease-in-out infinite}
+.team-crest{position:relative;z-index:1;filter:drop-shadow(0 0 13px #00e7eb3d);animation:crest-aura 5.5s ease-in-out infinite}
+.crest-frame:after{content:'';position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#b5feff18 46%,#ffffffb8 50%,#a1fcff42 53%,transparent 60%);background-size:300% 100%;background-position:160% 0;-webkit-mask:url('/media/codezilla-brasao-transparente.png') center/contain no-repeat;mask:url('/media/codezilla-brasao-transparente.png') center/contain no-repeat;mix-blend-mode:screen;animation:crest-sheen 7s ease-in-out infinite}
+@keyframes crest-breathe{0%,100%{transform:scale(.985)}50%{transform:scale(1.018)}}
+@keyframes crest-aura{0%,100%{filter:drop-shadow(0 0 10px #00e7eb30)}50%{filter:drop-shadow(0 0 23px #00e7eb70)}}
+@keyframes crest-sheen{0%,48%{background-position:160% 0;opacity:0}52%{opacity:.7}79%{opacity:.7}86%,100%{background-position:-65% 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.crest-frame,.team-crest{animation:none!important;transform:none}.crest-frame:after{animation:none!important;display:none}.team-crest{filter:drop-shadow(0 0 12px #00e7eb40)}}
