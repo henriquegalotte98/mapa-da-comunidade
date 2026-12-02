@@ -16,6 +16,8 @@
 
 # Um registro pode começar uma mudança
 
+**Equipe Codezilla · Hackathon Jovem Programador 2026.** Nossa [landing page](https://mapa-da-comunidade.vercel.app/) apresenta o time e dá acesso à aplicação web e ao APK. [Créditos e implementação da landing](docs/LANDING-CODEZILLA.md).
+
 O **Mapa da Comunidade** é um protótipo funcional de hackathon ambiental que aproxima cidadãos, moderadores e pessoas dispostas a ajudar. A comunidade registra problemas com foto e localização, acompanha a resposta dos órgãos e organiza apoio a situações de calamidade.
 
 O compromisso do projeto aparece no fluxo: publicação com moderação humana, histórico preservado, prazos visíveis, conversas privadas e informação climática com fonte identificada. O mesmo código atende navegador e aplicativo Android.

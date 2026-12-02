@@ -2,6 +2,12 @@
 
 O primeiro envio ao GitHub reúne um workspace que já estava funcional. Este histórico descreve as entregas; não simula commits anteriores à criação do repositório.
 
+## Landing Codezilla · 02/12/2026
+
+- Página pública da equipe Codezilla, com apresentação do projeto e participação no Hackathon Jovem Programador 2026.
+- Identidade e imagens oficiais do evento, com créditos, botões para a aplicação web e APK, GitHub e Instagram do programa.
+- Layout responsivo e navegação móvel por teclado/toque.
+
 ## 0.4.0 · 30/11/2026
 
 - Moderação obrigatória antes do mapa e classificação pelo moderador.

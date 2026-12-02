@@ -45,6 +45,8 @@ test('localização negada mantém mapa vazio e permite registro manual',async({
  await page.getByRole('button',{name:'Registrar problema'}).click();await page.getByLabel('Latitude',{exact:true}).fill('-23.5');await page.getByLabel('Longitude',{exact:true}).fill('-46.6');await expect(page.getByRole('button',{name:'Salvar ocorrência',exact:true})).toBeEnabled();
 });
 test('landing: acesso ao app, download e layout',async({page},info)=>{
+ await page.goto('/');await expect(page).toHaveTitle(/Codezilla/);await expect.poll(()=>page.locator('.event-banner').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);if(info.project.name==='mobile'){await page.getByRole('button',{name:'Abrir menu',exact:true}).click();await expect(page.locator('#menu-toggle')).toHaveAttribute('aria-expanded','true');await page.keyboard.press('Escape');await expect(page.locator('#menu-toggle')).toHaveAttribute('aria-expanded','false');}
+
  await page.goto('/');await expect(page.getByRole('link',{name:'Testar no navegador'})).toHaveAttribute('href','/app.html');await expect(page.getByRole('link',{name:'Baixar APK para Android'})).toHaveAttribute('href','/downloads/mapa-da-comunidade.apk');
  let localApk;try{localApk=await readFile('public/downloads/mapa-da-comunidade.apk');}catch{}if(localApk){const downloaded=await page.request.get('/downloads/mapa-da-comunidade.apk');expect(downloaded.status()).toBe(200);const hash=b=>createHash('sha256').update(b).digest('hex');expect(hash(await downloaded.body())).toBe(hash(localApk));}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:`artifacts/landing-${info.project.name}.png`,fullPage:true});
