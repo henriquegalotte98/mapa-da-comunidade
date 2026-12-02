@@ -1,3 +1,6 @@
+import {renderMembers} from './team.js';
+const teamList=document.getElementById('team-members');
+if(teamList)renderMembers(teamList);
 const icons={
  'arrow-up-right':'M7 17 17 7M7 7h10v10','arrow-right':'M4 12h16m-6-6 6 6-6 6',download:'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4',
  check:'m5 12 4 4L19 6',map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6m6-3v15m6-12v15',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',

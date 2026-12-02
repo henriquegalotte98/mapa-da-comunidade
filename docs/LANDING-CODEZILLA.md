@@ -22,10 +22,19 @@ As capturas de interface usam dados fictícios dos testes já versionados em `do
 
 ## Implementação e manutenção
 
+### Integrantes
+
+Os cinco links de LinkedIn foram enviados pelo proprietário. Os nomes de apresentação seguem os identificadores desses links; Alexandre permanece sem sobrenome, pois ele não foi informado. Nenhuma função, formação ou biografia foi atribuída aos membros.
+
+As consultas aos perfis públicos não disponibilizaram fotos: a ferramenta de navegação não conseguiu abrir as páginas e a consulta em navegador sofreu redirecionamentos. Resultados de busca de homônimos não foram usados. Os cartões exibem iniciais, sem retratos inventados ou imagens de terceiros. As fotos podem ser incluídas quando os arquivos forem fornecidos.
+
+O cadastro fica em `src/team.js`: cada integrante possui `name`, `linkedin`, `initials` e `photo`. Para adicionar uma foto, coloque o arquivo autorizado em `public/media/team/` e informe o caminho `/media/team/arquivo.jpg` em `photo`. A imagem ocupa o avatar, com iniciais como fallback se ela falhar. Acrescente o sexto membro ao mesmo cadastro quando seus dados forem enviados; ele ainda não aparece como uma pessoa sem identificação na página pública.
+
 - `index.html`: conteúdo, metadados, links, créditos e acessibilidade básica.
 - `src/landing.css`: estrutura responsiva e redução de movimento.
 - `src/brand.css`: identidade da Codezilla, brasão, paleta e ajustes de legibilidade.
 - `src/landing.js`: ícones vetoriais, endereço do APK e navegação móvel por teclado/toque.
+- `src/team.js` e `src/team.css`: integrantes, links de LinkedIn e cartões responsivos.
 - `public/media`: materiais do evento e capturas demonstrativas.
 
 A landing usa a hospedagem Vercel já existente do projeto. Esta entrega não altera regras de negócio, contas, banco, aparência da aplicação interna ou o APK distribuído. A publicação e a atualização do repositório são verificadas separadamente.
