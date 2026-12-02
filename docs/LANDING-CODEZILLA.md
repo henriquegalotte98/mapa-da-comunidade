@@ -30,7 +30,7 @@ Prompt utilizado:
 
 > Use case: background-extraction. Edit target: supplied Codezilla shield crest. Remove ONLY the off-white background outside the external black/cyan shield silhouette, replacing it with true alpha transparency. Preserve the original full shield, dragon, all metallic white/silver internal parts, cyan colors, black internal fill, USB cord, exact lettering CODEZILLA and </> symbols, composition and proportions. Do not redraw, redesign or add anything. Keep clean sharp outer edges and the complete crest, no clipping. Return transparent PNG suitable for a dark website. No checkerboard painted into the image; actual transparent alpha.
 
-`src/crest.css` controla a respiração de 5,5 segundos e o reflexo diagonal de 7 segundos, recortado pelo alpha do próprio PNG. O reflexo não captura cliques. Com `prefers-reduced-motion: reduce`, o brasão permanece estático e o reflexo fica oculto.
+`src/crest.css` controla a respiração de 5,5 segundos e o reflexo diagonal de 7 segundos, recortado pelo alpha do próprio PNG. O brasão aparece como um patch, sem borda, fundo ou sombra retangular de card. Um elemento independente dá uma volta completa no eixo vertical a cada 20 segundos, com pausa frontal de 13 segundos para preservar a leitura; a respiração e o reflexo continuam no elemento interno. O reflexo não captura cliques. Com `prefers-reduced-motion: reduce`, todas as animações param, o brasão permanece frontal e o reflexo fica oculto.
 
 ### Integrantes
 
